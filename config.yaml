@@ -13,9 +13,16 @@ jsResource:
   files: 'resources.js'
 
 # The Vite build in web/ is served as static files at the site root.
-# `after: rest` lets REST endpoints (e.g. /photography) take precedence over
-# static paths, and the notFound fallback returns index.html so client-side
-# routes such as /photography/:id resolve instead of 404ing on a hard refresh.
+#
+# `after: rest` means REST answers first and static picks up everything else.
+# That ordering is required, because static runs with `fallthrough: false` and a
+# notFound of index.html — it answers EVERY unmatched path, so anything ordered
+# after it would never see a request. The cost is that a table exported at a
+# path matching a page route shadows that page (see schema.graphql); keep REST
+# export names off the routes in web/src/App.tsx.
+#
+# The notFound fallback returns index.html with a 200 so client-side routes such
+# as /photography/:id resolve on a hard refresh instead of 404ing.
 static:
   files: 'web/dist/**'
   urlPath: '/'
