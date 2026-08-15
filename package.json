@@ -1,12 +1,20 @@
 {
-  "name": "harper",
+  "name": "portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "Portfolio site",
   "type": "module",
   "main": "resources.js",
   "scripts": {
-    "dev": "harperdb run ."
+    "build": "npm --prefix web ci && npm --prefix web run build",
+    "dev": "harper run .",
+    "start": "harper run ."
   },
-  "author": "",
+  "devDependencies": {
+    "harper": "^5.2.2"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "author": "Bailey Dunning",
   "license": "ISC"
 }
