@@ -1,7 +1,11 @@
-type Photography @table(database: "data") @export(name: "photography") {
+# NOTE: the REST path comes from @export(name), and it is served at the site
+# root — so it must not collide with a client-side route in web/src/App.tsx.
+# Exporting this as "photography" shadowed the /photography page: Harper's REST
+# handler answered first and returned 401 Must login instead of the page.
+type Photography @table(database: "data") @export(name: "photos") {
   id: ID! @primaryKey
   photo: Blob!
   description: String
   place: String
-  album: String
+  album: String @indexed
 }
