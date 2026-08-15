@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Briefcase, GraduationCap, Heart, Award, Calendar } from 'lucide-react';
+import { useSeo } from '@/lib/seo';
 
 const experience = [
   {
@@ -113,6 +114,13 @@ const volunteering = [
 ];
 
 export default function ResumePage() {
+  useSeo({
+    title: 'Resume',
+    description:
+      "Bailey Dunning's resume — game development on Wild Willows, forward deployed engineering at Harper, fullstack and platform work at Ibotta, education, and skills.",
+    path: '/resume',
+  });
+
   return (
     <main className="min-h-screen pt-14">
       <div className="container-main py-12 space-y-12">

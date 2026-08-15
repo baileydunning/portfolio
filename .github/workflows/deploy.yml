@@ -39,6 +39,11 @@ jobs:
       - run: npm ci
       - run: npm --prefix web ci
 
+      # deploy.sh runs `build:seo`, which prerenders each route in a headless
+      # Chromium. Without this the prerender step fails on a missing browser.
+      - name: Install Chromium for the prerender step
+        run: npm --prefix web exec playwright install --with-deps chromium
+
       # The harper CLI wants a configured local instance before `deploy` works
       # (it never actually serves anything here). All answers come from env
       # vars so the install is non-interactive.

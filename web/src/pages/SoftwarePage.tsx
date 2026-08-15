@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '@/data/projects';
+import { useSeo } from '@/lib/seo';
 import { ArrowLeft, ExternalLink, Github, Code, Maximize2 } from 'lucide-react';
 
 /**
@@ -96,6 +97,13 @@ function ProjectPreview({
 
 export default function SoftwarePage() {
   const software = projects.filter((p) => p.type === 'software');
+
+  useSeo({
+    title: 'Software',
+    description:
+      'Software projects by Bailey Dunning, including the Wild Willows nature-restoration game, Pinpoint, Yahtzee, and a Mandarin phrasebook.',
+    path: '/software',
+  });
 
   return (
     <main className="min-h-screen pt-14">

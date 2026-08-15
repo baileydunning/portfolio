@@ -109,7 +109,7 @@ export function WorkSection() {
                     <div key={i} className="aspect-square overflow-hidden rounded">
                       <img
                         src={src}
-                        alt=""
+                        alt={`${gallery.title} — photograph ${i + 1}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />

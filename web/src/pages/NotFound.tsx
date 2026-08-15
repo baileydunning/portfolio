@@ -1,8 +1,19 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useSeo } from "@/lib/seo";
 
 const NotFound = () => {
   const location = useLocation();
+
+  // Harper serves index.html with a 200 for unknown paths (the SPA fallback in
+  // config.yaml), so search engines would otherwise index every typo'd URL as a
+  // real page. noindex is what actually keeps them out.
+  useSeo({
+    title: "Page not found",
+    description: "That page doesn't exist.",
+    path: location.pathname,
+    noindex: true,
+  });
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);

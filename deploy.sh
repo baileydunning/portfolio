@@ -23,7 +23,10 @@ PUBLIC_URL="https://bailey.portfolio.harperfabric.com"         # verified after 
 cd "$(dirname "$0")"
 
 echo "Building the web client (web/dist) ..."
-npm --prefix web run build
+# build:seo = vite build + scripts/prerender.mjs, which writes a real HTML file
+# per route (so link previews and non-JS crawlers see the right title/description)
+# and regenerates dist/sitemap.xml from the routes that actually exist.
+npm --prefix web run build:seo
 
 if [[ ! -f web/dist/index.html ]]; then
   echo "ERROR: web/dist/index.html is missing after the build." >&2
