@@ -12,6 +12,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'wild-willows',
+    type: 'software',
+    title: 'Wild Willows',
+    description: 'A cozy nature-restoration life sim set at the edge of a damaged preserve. Players gather fallen materials, craft and plant habitat, and reshape terrain biome by biome until real animal species return on their own. Includes 150 fact-checked species across six biomes and a food web modeled on actual ecological relationships, with all art generated procedurally rather than shipped as assets. Playable in the browser and as an offline desktop app, in English and Spanish.',
+    tech: ['React', 'TypeScript', 'Phaser 3', 'Vite', 'Electron', 'Harper'],
+    links: [
+      { label: 'live', url: 'https://wildwillows.app' },
+      { label: 'source', url: 'https://github.com/baileydunning/wild-willows' },
+    ],
+  },
+  {
     id: 'pinpoint',
     type: 'software',
     title: 'Pinpoint',
@@ -44,6 +55,8 @@ export const projects: Project[] = [
       { label: 'source', url: 'https://github.com/baileydunning/chinese-phrasebook' },
     ],
   },
+  // Temporarily hidden — uncomment to restore these to the software list.
+  /*
   {
     id: 'campsights',
     type: 'software',
@@ -66,6 +79,7 @@ export const projects: Project[] = [
       { label: 'source', url: 'https://github.com/baileydunning/blm-spider' },
     ],
   },
+  */
   {
     id: 'learning-to-hear-color',
     type: 'video',
