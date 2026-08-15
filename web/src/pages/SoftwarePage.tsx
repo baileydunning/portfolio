@@ -46,14 +46,19 @@ function ProjectPreview({
       | null;
     if (!el) return;
 
-    const request = el.requestFullscreen ?? el.webkitRequestFullscreen;
+    const request = el.requestFullscreen
+      ? () => el.requestFullscreen()
+      : el.webkitRequestFullscreen
+        ? () => el.webkitRequestFullscreen!()
+        : null;
+
     if (!request) {
       // iOS Safari can't full-screen an arbitrary element — open the project
       // in a new tab rather than swallowing the click.
       window.open(url, '_blank', 'noopener,noreferrer');
       return;
     }
-    request.call(el).catch(() => {
+    request().catch(() => {
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   };
