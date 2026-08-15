@@ -1,9 +1,17 @@
 import { Link } from 'react-router-dom';
 import { projects } from '@/data/projects';
+import { useSeo } from '@/lib/seo';
 import { ArrowLeft, ArrowRight, Camera } from 'lucide-react';
 
 export default function PhotographyPage() {
   const photo = projects.filter((p) => p.type === 'photo');
+
+  useSeo({
+    title: 'Photography',
+    description:
+      'Photography by Bailey Dunning from Nepal, Norway, Iceland, Ireland, Baja California, New Mexico, and the Wind River Wilderness.',
+    path: '/photography',
+  });
 
   return (
     <main className="min-h-screen pt-14">
@@ -31,7 +39,7 @@ export default function PhotographyPage() {
                   <div key={i} className="aspect-square overflow-hidden rounded-md">
                     <img
                       src={src}
-                      alt=""
+                      alt={`${gallery.title} — photograph ${i + 1}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />

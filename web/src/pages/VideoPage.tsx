@@ -1,9 +1,17 @@
 import { Link } from 'react-router-dom';
 import { projects } from '@/data/projects';
+import { useSeo } from '@/lib/seo';
 import { ArrowLeft, Video } from 'lucide-react';
 
 export default function VideoPage() {
   const video = projects.filter((p) => p.type === 'video');
+
+  useSeo({
+    title: 'Video',
+    description:
+      'Video and projection-mapping work by Bailey Dunning, including collaborations with the Colorado Symphony and the Museum of Outdoor Arts.',
+    path: '/video',
+  });
 
   return (
     <main className="min-h-screen pt-14">

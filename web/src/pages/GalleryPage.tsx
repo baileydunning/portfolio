@@ -1,12 +1,25 @@
 import { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { projects } from '@/data/projects';
+import { useSeo } from '@/lib/seo';
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function GalleryPage() {
   const { id } = useParams();
   const gallery = projects.find((p) => p.type === 'photo' && p.id === id);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  // Hooks must run on every render, so this sits above the redirect below and
+  // falls back to generic copy when the id doesn't match a gallery.
+  useSeo({
+    title: gallery ? `${gallery.title} Photography` : 'Photography',
+    description: gallery
+      ? `Photographs from ${gallery.title}${gallery.description ? `, ${gallery.description}` : ''}, by Bailey Dunning.`
+      : 'Photography by Bailey Dunning.',
+    path: gallery ? `/photography/${gallery.id}` : '/photography',
+    image: gallery?.images?.[0],
+    noindex: !gallery,
+  });
 
   if (!gallery) {
     return <Navigate to="/photography" replace />;
@@ -45,7 +58,7 @@ export default function GalleryPage() {
             >
               <img
                 src={src}
-                alt=""
+                alt={`${gallery.title} — photograph ${i + 1} of ${gallery.images?.length}`}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -82,7 +95,7 @@ export default function GalleryPage() {
 
           <img
             src={gallery.images[lightboxIndex]}
-            alt=""
+            alt={`${gallery.title} — photograph ${lightboxIndex + 1} of ${gallery.images.length}`}
             className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />

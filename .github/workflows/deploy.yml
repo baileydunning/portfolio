@@ -1,0 +1,69 @@
+name: Deploy to Harper
+
+# Builds the Vite site and deploys this component to the hosted Harper at
+# bailey.portfolio.harperfabric.com. The heavy lifting is ./deploy.sh — the
+# same script used for manual deploys — so there is exactly one deploy recipe.
+#
+# Trigger:
+#   Actions tab → Deploy to Harper → Run workflow   (manual, any branch)
+#
+# Required repo secrets (Settings → Secrets and variables → Actions):
+#   HARPER_USERNAME   admin user for the hosted instance
+#   HARPER_PASSWORD   password for that user
+#   TARGET_URL        operations API endpoint, e.g.
+#                     https://bailey.portfolio.harperfabric.com:9925
+
+on:
+  workflow_dispatch:
+
+# Never run two deploys at once; a queued deploy waits for the active one.
+concurrency:
+  group: deploy-portfolio
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & deploy portfolio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      # Root deps are just the harper CLI; web/ holds the actual site.
+      - run: npm ci
+      - run: npm --prefix web ci
+
+      # deploy.sh runs `build:seo`, which prerenders each route in a headless
+      # Chromium. Without this the prerender step fails on a missing browser.
+      - name: Install Chromium for the prerender step
+        run: npm --prefix web exec playwright install --with-deps chromium
+
+      # The harper CLI wants a configured local instance before `deploy` works
+      # (it never actually serves anything here). All answers come from env
+      # vars so the install is non-interactive.
+      - name: Configure local Harper for the CLI
+        env:
+          TC_AGREEMENT: 'yes'
+          HDB_ADMIN_USERNAME: 'admin'
+          HDB_ADMIN_PASSWORD: 'password'
+          ROOTPATH: /tmp/hdb
+          OPERATIONSAPI_NETWORK_PORT: 9925
+        run: npx harper install
+
+      # deploy.sh builds web/dist, stages the component into a temp dir, runs
+      # `harper deploy`, then verifies the site is serving this build.
+      - name: Build & deploy
+        env:
+          HARPER_PW: ${{ secrets.HARPER_PASSWORD }}
+          HARPER_USER: ${{ secrets.HARPER_USERNAME }}
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+        run: |
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          # `bash` rather than ./ so the deploy never breaks on the exec bit
+          bash ./deploy.sh

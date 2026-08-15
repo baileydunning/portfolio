@@ -1,8 +1,27 @@
+# Harper v5 component configuration.
+#
+# In v5, providing a config.yaml REPLACES Harper's default component config
+# entirely — there is no merging. Every extension this app relies on has to be
+# declared here, including ones that used to be picked up by convention.
+
 rest: true
 
 graphqlSchema:
   files: 'schema.graphql'
 
+jsResource:
+  files: 'resources.js'
+
+# The Vite build in web/ is served as static files at the site root.
+# `after: rest` lets REST endpoints (e.g. /photography) take precedence over
+# static paths, and the notFound fallback returns index.html so client-side
+# routes such as /photography/:id resolve instead of 404ing on a hard refresh.
 static:
-  files: 'web/dist/**/*'
+  files: 'web/dist/**'
   urlPath: '/'
+  after: 'rest'
+  index: true
+  fallthrough: false
+  notFound:
+    file: 'web/dist/index.html'
+    statusCode: 200
