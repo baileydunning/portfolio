@@ -3,15 +3,23 @@ import { ArrowLeft, MapPin, Briefcase, GraduationCap, Heart, Award, Calendar } f
 
 const experience = [
   {
-    title: 'Software Engineer',
+    title: 'Game Developer',
+    company: 'Wild Willows',
+    type: 'Independent',
+    period: 'May 2026 - Present',
+    duration: '4 mos',
+    location: 'Arvada, Colorado',
+  },
+  {
+    title: 'Forward Deployed Engineer',
     company: 'Harper',
     type: 'Full-time',
-    period: 'Aug 2025 - Present',
-    duration: '5 mos',
+    period: 'Aug 2025 - Aug 2026',
+    duration: '1 yr',
     location: 'Denver, Colorado',
   },
   {
-    title: 'Associate Software Engineer → Software Engineer',
+    title: 'Software Engineer (Fullstack & Platform)',
     company: 'Ibotta, Inc.',
     type: 'Full-time',
     period: 'May 2021 - Jul 2025',
@@ -61,18 +69,35 @@ const education = [
   },
   {
     school: 'University of Denver',
-    degree: 'Bachelor of Arts (B.A.), Emergent Digital Practices',
+    degree: 'Bachelor of Arts (B.A.), Emergent Digital Practices & Creative Writing',
     period: '2012 - 2016',
     activities: 'D1 Women\'s Lacrosse, DU Mobile Projections Club, Club Lacrosse, Tri Delta',
   },
   {
-    school: 'NOLS',
-    degree: 'Wilderness First Responder / CPR Certification',
-    period: '2019 (Recertified 2022 & 2024)',
+    school: 'National Outdoor Leadership School (NOLS)',
+    degree: 'Wilderness First Responder & CPR Certification',
+    period: '2019 (Recertified 2022, 2024 & 2026)',
   },
 ];
 
-const skills = ['TypeScript', 'React', 'Vite', 'Vue.js', 'Next.js', 'Nuxt.js', 'Node.js', 'REST APIs', 'GraphQL', 'Event-driven architecture', 'AWS', 'PostgreSQL', 'Tailwind CSS', 'Git'];
+const skillGroups = [
+  {
+    label: 'Frontend & Game Development',
+    items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'Nuxt.js', 'Phaser', 'Vite', 'HTML', 'CSS', 'Tailwind CSS', 'Electron'],
+  },
+  {
+    label: 'Backend & Platform',
+    items: ['Node.js', 'Express', 'REST APIs', 'HarperDB', 'AWS', 'Distributed applications', 'Caching', 'Edge computing'],
+  },
+  {
+    label: 'Infrastructure & Reliability',
+    items: ['Terraform', 'GitHub Actions', 'CI/CD', 'Datadog', 'Grafana', 'PagerDuty', 'Observability', 'Performance optimization', 'Load testing'],
+  },
+  {
+    label: 'Product & Communication',
+    items: ['Technical discovery', 'Prototyping', 'Customer demos', 'Technical writing', 'Developer documentation', 'Curriculum design', 'Public speaking'],
+  },
+];
 
 const volunteering = [
   {
@@ -97,7 +122,7 @@ export default function ResumePage() {
             <ArrowLeft size={14} />
             Back
           </Link>
-          
+
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
               <h1 className="text-h1 text-foreground">Bailey Dunning</h1>
@@ -116,11 +141,11 @@ export default function ResumePage() {
             <Briefcase size={18} className="text-accent" />
             <h2 className="text-h2 text-foreground">Experience</h2>
           </div>
-          
+
           <div className="space-y-1">
             {experience.map((job, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className="relative pl-6 pb-6 border-l-2 border-border last:pb-0"
               >
                 <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent" />
@@ -152,7 +177,7 @@ export default function ResumePage() {
             <GraduationCap size={18} className="text-accent" />
             <h2 className="text-h2 text-foreground">Education</h2>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-4">
             {education.map((edu, i) => (
               <div key={i} className="card-hover">
@@ -173,10 +198,17 @@ export default function ResumePage() {
             <Award size={18} className="text-accent" />
             <h2 className="text-h2 text-foreground">Skills</h2>
           </div>
-          
-          <div className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <span key={skill} className="tag">{skill}</span>
+
+          <div className="space-y-5">
+            {skillGroups.map((group) => (
+              <div key={group.label} className="space-y-2">
+                <h3 className="text-small text-foreground">{group.label}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span key={skill} className="tag">{skill}</span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -187,7 +219,7 @@ export default function ResumePage() {
             <Heart size={18} className="text-accent" />
             <h2 className="text-h2 text-foreground">Volunteering</h2>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-4">
             {volunteering.map((vol, i) => (
               <div key={i} className="card-hover">

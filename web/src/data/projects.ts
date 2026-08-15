@@ -16,7 +16,10 @@ export const projects: Project[] = [
     type: 'software',
     title: 'Wild Willows',
     description: 'A cozy nature-restoration life sim set at the edge of a damaged preserve. Players gather fallen materials, craft and plant habitat, and reshape terrain biome by biome until real animal species return on their own. Includes 150 fact-checked species across six biomes and a food web modeled on actual ecological relationships, with all art generated procedurally rather than shipped as assets. Playable in the browser and as an offline desktop app, in English and Spanish.',
-    tech: ['React', 'TypeScript', 'Phaser 3', 'Vite', 'Electron', 'Harper'],
+    tech: ['React', 'TypeScript', 'Phaser 3', 'Vite', 'Electron'],
+    // Frame the playable browser demo; the Live button below goes to the
+    // landing page instead.
+    embedUrl: 'https://play.wildwillows.app',
     links: [
       { label: 'live', url: 'https://wildwillows.app' },
       { label: 'source', url: 'https://github.com/baileydunning/wild-willows' },
@@ -26,8 +29,8 @@ export const projects: Project[] = [
     id: 'pinpoint',
     type: 'software',
     title: 'Pinpoint',
-    description: 'A geography guessing game that presents a random satellite location and lets players place a pin on an interactive map. Features zoom-based exploration, multiple map layers, distance-based scoring, and saved gameplay statistics.',
-    tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'Tailwind CSS', 'Harper'],
+    description: 'A geography guessing game that drops players at a random satellite location and asks them to place a pin on an interactive world map. Guesses are scored on distance, with zoom usage folded into the calculation so that studying the terrain up close costs points. Players can switch between satellite and world map layers, save locations to revisit later, and track results over time in a stats panel covering rounds played, best and median distances, countries visited, and continent distribution.',
+    tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'Tailwind CSS'],
     links: [
       { label: 'live', url: 'https://geo.map.harperfabric.com/' },
       { label: 'source', url: 'https://github.com/baileydunning/pinpoint' },
@@ -37,8 +40,8 @@ export const projects: Project[] = [
     id: 'yahtzee',
     type: 'software',
     title: 'Yahtzee',
-    description: 'Yahtzee implementation with turn-based gameplay, multiplayer mode, scorecard validation, and persistent leaderboards. Includes standard play, Puzzle mode, and Rainbow mode, with deterministic dice rolls and server-backed high score storage using Harper.',
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Harper'],
+    description: 'Yahtzee implementation with turn-based gameplay, multiplayer mode, scorecard validation, and persistent leaderboards. Includes standard play, Puzzle mode, and Rainbow mode, with deterministic dice rolls and server-backed high score storage.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     links: [
       { label: 'live', url: 'https://yahtzee.bailey.harperfabric.com/' },
       { label: 'source', url: 'https://github.com/baileydunning/yahtzee' },
@@ -49,7 +52,7 @@ export const projects: Project[] = [
     type: 'software',
     title: 'Chinese Phrasebook',
     description: 'A Mandarin phrasebook and study tool focused on real-life communication. Phrases and vocab are organized by situation and tags for fast access, with search across Chinese, pinyin, and English. Includes audio playback with slow-speech mode, saved favorites, and flashcards to support confident pronunciation and recall.',
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Harper'],
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     links: [
       { label: 'live', url: 'https://chinese.phrasebook.harperfabric.com/' },
       { label: 'source', url: 'https://github.com/baileydunning/chinese-phrasebook' },

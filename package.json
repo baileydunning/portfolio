@@ -6,7 +6,7 @@
   "main": "resources.js",
   "scripts": {
     "build": "npm --prefix web ci && npm --prefix web run build",
-    "dev": "harper run .",
+    "dev": "npm run build && harper run .",
     "start": "harper run ."
   },
   "devDependencies": {
